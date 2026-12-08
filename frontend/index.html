@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maldives Atmospheric Watch</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header>
+  <h1>Maldives Atmospheric Watch</h1>
+  <div class="controls">
+    <select id="site" aria-label="Atoll"></select>
+    <button id="unit" title="Toggle wind units">kt</button>
+    <button id="refresh">Refresh</button>
+  </div>
+  <div id="sources"></div>
+</header>
+<div id="banner" hidden></div>
+<p class="disclaimer">Educational monitoring only. Not a forecast service or a warning system. For safety decisions use
+  <a href="https://www.meteorology.gov.mv" target="_blank" rel="noopener">Maldives Meteorological Service</a>,
+  NDMA and <a href="https://rsmcnewdelhi.imd.gov.in" target="_blank" rel="noopener">IMD RSMC New Delhi</a>.</p>
+
+<section id="cards"></section>
+
+<main>
+  <section class="panel mapwrap">
+    <div id="map"></div>
+    <div class="timebar">
+      <span id="maptime" class="tag">no data</span>
+      <input id="offset" type="range" min="-48" max="72" step="3" value="0" aria-label="Map time">
+    </div>
+    <div id="legend"></div>
+  </section>
+  <aside class="panel">
+    <h2>Official classifications</h2><div id="official"></div>
+    <h2>Automated detections <small>unofficial</small></h2><div id="systems"></div>
+    <h2>Threshold notes <small>model-based, not warnings</small></h2><div id="notes"></div>
+  </aside>
+</main>
+
+<section class="panel">
+  <h2>Forecast <small id="fcsite"></small> <span class="tag fc">FORECAST</span></h2>
+  <div class="scroll" id="forecast"></div>
+</section>
+
+<div class="charts">
+  <section class="panel"><h2>Sea-level pressure (hPa)</h2><div class="chart"><canvas id="pchart"></canvas></div></section>
+  <section class="panel"><h2>Wind and gusts (<span class="u">kt</span>)</h2><div class="chart"><canvas id="wchart"></canvas></div></section>
+  <section class="panel"><h2>Wind direction frequency (hours)</h2><div class="chart"><canvas id="rose"></canvas></div></section>
+</div>
+<p class="note">Solid lines: model analysis (past model values, not measurements). Dashed: forecast. Dots: airport observations.</p>
+
+<section class="panel"><h2>All atolls <small>model values for the current hour</small></h2><div class="scroll" id="atolls"></div></section>
+
+<footer>Weather and marine data by <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0), processed here.
+  Airport reports: NOAA Aviation Weather Center. Coastlines: Natural Earth. Map tiles © OpenStreetMap contributors.</footer>
+
+<script src="assets/leaflet.js"></script>
+<script src="assets/chart.umd.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
