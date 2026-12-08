@@ -26,7 +26,15 @@ async def _fetch(client, url, points, variables, extra):
             **extra,
         }
         r = await client.get(url, params=params)
+
+        if r.status_code == 429:
+           raise RuntimeError(
+           f"Open-Meteo rate limit: {r.text[:200]} "
+           f"| Retry-After: {r.headers.get('Retry-After', 'not provided')}"
+        )
+
         r.raise_for_status()
+        
         body = r.json()
         body = body if isinstance(body, list) else [body]
         if len(body) != len(chunk):
