@@ -1,5 +1,7 @@
 const $ = id => document.getElementById(id);
 const esc = WMap.esc;
+const API_BASE_URL = 'https://maw-api.onrender.com';
+
 const UNITS = [{ k: 1, label: 'kt' }, { k: 1.852, label: 'km/h' }];
 const store = {
   get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
@@ -20,7 +22,8 @@ const fall = (v, a, b) => !has(v) ? '' : v <= -b ? 'bad' : v <= -a ? 'warn' : ''
 const gustClass = v => v >= 34 ? 'bad' : v >= 25 ? 'warn' : '';
 
 async function api(path, opts) {
-  const r = await fetch(path, opts);
+  const url = `${API_BASE_URL}/${path.replace(/^\/+/, '')}`;
+  const r = await fetch(url, opts);
   if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.statusText);
   return r.json();
 }
